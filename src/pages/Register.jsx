@@ -6,6 +6,7 @@ import { GoogleLogin } from "@react-oauth/google";
 
 import AuthSuccess from "../components/ui/AuthSuccess";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import api from "../utils/api";
 
 import authIllustration from "../assets/auth-register.svg";
@@ -19,6 +20,7 @@ const floatAnimation = {
 const Register = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { showToast } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -45,11 +47,14 @@ const Register = () => {
       const { data } = await api.post("/auth/register", form);
 
       login(data.user, data.token);
+      showToast("Account created successfully!", "success");
 
       setSuccess(true);
       setTimeout(() => navigate("/"), 1200);
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Something went wrong");
+      const errMsg = err.response?.data?.message || err.message || "Something went wrong";
+      setError(errMsg);
+      showToast(errMsg, "error");
     }
   };
 
@@ -64,10 +69,13 @@ const Register = () => {
       });
 
       login(data.user, data.token);
+      showToast("Account created successfully with Google!", "success");
       setSuccess(true);
       setTimeout(() => navigate(data.user.role === "admin" ? "/admin" : "/"), 1200);
     } catch (err) {
-      setError(err.response?.data?.message || "Google signup failed");
+      const errMsg = err.response?.data?.message || "Google signup failed";
+      setError(errMsg);
+      showToast(errMsg, "error");
     }
   };
 

@@ -8,6 +8,7 @@ import authIllustration from "../assets/auth-login.svg";
 import logo from "../assets/logo.png";
 
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import api from "../utils/api";
 
 const floatAnimation = {
@@ -18,6 +19,7 @@ const floatAnimation = {
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { showToast } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
@@ -41,11 +43,14 @@ const Login = () => {
 
       // Save user globally
       login(data.user, data.token);
+      showToast("Welcome back! Login successful.", "success");
 
       // Redirect to homepage (dashboard visible there)
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Something went wrong");
+      const errMsg = err.response?.data?.message || err.message || "Something went wrong";
+      setError(errMsg);
+      showToast(errMsg, "error");
     } finally {
       setLoading(false);
     }
@@ -63,15 +68,17 @@ const Login = () => {
 
       // Save user globally
       login(data.user, data.token);
+      showToast("Google authentication successful!", "success");
 
       // Redirect to admin dashboard if admin, else homepage
       navigate(data.user.role === "admin" ? "/admin" : "/");
     } catch (err) {
-      setError(
+      const errMsg =
         err.response?.data?.message ||
-          err.message ||
-          "Google authentication failed"
-      );
+        err.message ||
+        "Google authentication failed";
+      setError(errMsg);
+      showToast(errMsg, "error");
     } finally {
       setLoading(false);
     }
