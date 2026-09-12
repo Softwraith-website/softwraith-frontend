@@ -15,6 +15,7 @@ const Home = () => {
       <HowItWorks />
       <Training />
       <WhySoftwraith />
+      <section data-zone-id="6b285a0c-ddd8-4bdf-9bd9-dfd6e83a9d63"></section>
       <CTA />
     </>
   );
