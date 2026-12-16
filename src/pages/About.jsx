@@ -1,3 +1,4 @@
+import rajesh from "../assets/director-rajesh.png";
 import meena from "../assets/director-meena.jpg";
 
 export default function About() {
@@ -30,7 +31,38 @@ export default function About() {
             Leadership
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 max-w-4xl">
+          <div className="flex flex-col gap-10 max-w-4xl">
+
+            {/* Managing Director */}
+            <div className="flex flex-col sm:flex-row items-start gap-6">
+              <img
+                src={rajesh}
+                alt="Mr. Rajesh Bhadauria"
+                className="w-24 h-24 shrink-0 rounded-full object-cover object-top border border-gray-200 dark:border-gray-800"
+              />
+
+              <div>
+                <h3 className="text-xl font-semibold text-black dark:text-white">
+                  Mr. Rajesh Bhadauria
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Managing Director
+                </p>
+                <p className="mt-3 text-gray-700 dark:text-gray-400 leading-relaxed">
+                  38 years of experience with multinational companies in various
+                  roles, including senior leadership. Key roles and competencies
+                  include product development and the Stage-Gate process, program
+                  management, design, testing and validation, product
+                  homologation, VA/VE, quality, health and safety, ISO systems
+                  audits and accreditations, indigenisation, innovation and IP
+                  protection, customer-centric interaction and problem
+                  resolution, manufacturing and production systems and
+                  automation, collaboration with overseas teams, and budgeting
+                  and control. Also experienced in IT industrial systems and as
+                  a product business unit head.
+                </p>
+              </div>
+            </div>
 
             {/* Director 2 */}
             <div className="flex items-center gap-6">
