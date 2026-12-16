@@ -5,7 +5,7 @@ import { useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 
 import authIllustration from "../assets/auth-login.svg";
-import logo from "../assets/logo.png";
+import Logo from "../components/ui/Logo";
 
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -96,7 +96,7 @@ const Login = () => {
         <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
           {/* LOGO */}
           <div className="flex justify-center mb-4">
-            <img src={logo} alt="Softwraith" className="h-8" />
+            <Logo />
           </div>
 
           {/* PROFILE ICON */}

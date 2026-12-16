@@ -4,7 +4,7 @@ import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 
 import authIllustration from "../assets/auth-login.svg";
-import logo from "../assets/logo.png";
+import Logo from "../components/ui/Logo";
 import api from "../utils/api";
 
 const floatAnimation = {
@@ -73,7 +73,7 @@ export default function ResetPassword() {
         <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
           {/* LOGO */}
           <div className="flex justify-center mb-6">
-            <img src={logo} alt="Softwraith" className="h-8" />
+            <Logo />
           </div>
 
           <h1 className="text-2xl font-semibold text-center mb-2">

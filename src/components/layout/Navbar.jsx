@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { User, LogOut, Menu, X } from "lucide-react";
-import logo from "../../assets/logo.png";
+import Logo from "../ui/Logo";
 import { useAuth } from "../../context/AuthContext";
 import { useState, useRef, useEffect } from "react";
 
@@ -81,10 +81,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="Softwraith" className="h-12 w-auto" />
-          <span className="text-lg font-semibold text-gray-900 tracking-tight">
-            Softwraith
-          </span>
+          <Logo />
         </Link>
 
         {/* DESKTOP NAV */}
