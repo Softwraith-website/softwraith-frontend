@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { NavLink, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { Link, NavLink, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import DashboardTopbar from "../../components/DashboardTopbar";
 import { useAuth } from "../../context/AuthContext";
 import Spinner from "../../components/ui/Spinner";
+import Logo from "../../components/ui/Logo";
 
 // User pages
 import Overview from "./Overview";
@@ -52,7 +53,7 @@ export default function Dashboard() {
         `}
       >
         <div className="flex items-center justify-between mb-8 shrink-0">
-          <h2 className="text-xl font-bold text-gray-900">Softwraith</h2>
+          <Link to="/"><Logo /></Link>
           <button
             onClick={() => setSidebarOpen(false)}
             className="p-1 rounded-lg hover:bg-gray-100 md:hidden border"
@@ -127,7 +128,7 @@ export default function Dashboard() {
           >
             <Menu className="w-5 h-5 text-gray-700" />
           </button>
-          <span className="font-semibold text-gray-900 text-sm">Dashboard Menu</span>
+          <Logo className="h-9" />
         </div>
 
         <DashboardTopbar user={user} onLogout={handleLogout} />
