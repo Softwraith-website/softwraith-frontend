@@ -51,7 +51,7 @@ export default function ForgotPassword() {
         <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
           {/* LOGO */}
           <div className="flex justify-center mb-6">
-            <Logo />
+            <Logo className="h-14" />
           </div>
 
           <h1 className="text-2xl font-semibold text-center mb-2">

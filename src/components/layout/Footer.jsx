@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Logo from "../ui/Logo";
 
 const Footer = () => {
   return (
@@ -7,9 +8,9 @@ const Footer = () => {
 
         {/* BRAND */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">
-            Softwraith
-          </h3>
+          <Link to="/" className="inline-block mb-4">
+            <Logo />
+          </Link>
           <p className="text-sm text-gray-600 leading-relaxed">
             Building practical technology solutions and future-ready talent
             through real-world engineering and training.

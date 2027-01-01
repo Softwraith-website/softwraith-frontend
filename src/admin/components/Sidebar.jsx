@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   BookOpen,
@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import Logo from "../../components/ui/Logo";
 
 const links = [
   { to: "/admin", icon: LayoutDashboard, label: "Dashboard", end: true },
@@ -50,18 +51,13 @@ export default function Sidebar({
         `}
       >
         {/* Brand Header */}
-        <div className="px-6 py-5 border-b border-slate-800 flex items-center justify-between shrink-0 h-16">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shrink-0">
-              SW
-            </div>
-            {!isCollapsed && (
-              <div className="transition-opacity duration-200">
-                <h1 className="text-sm font-bold text-white tracking-wide uppercase">Softwraith</h1>
-                <p className="text-[10px] text-slate-500 font-semibold tracking-wider">LMS ADMIN</p>
-              </div>
-            )}
-          </div>
+        <div className={`${isCollapsed ? "px-2" : "px-4"} bg-white border-b border-gray-200 flex items-center justify-between shrink-0 h-16`}>
+          <Link to="/" className="flex items-center">
+            <Logo
+              variant={isCollapsed ? "mark" : "full"}
+              className={isCollapsed ? "h-9" : "h-11"}
+            />
+          </Link>
           
           <div className="flex items-center gap-1">
             {/* Collapse button for desktop */}
